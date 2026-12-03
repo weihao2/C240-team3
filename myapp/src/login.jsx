@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import "./Login.css"
+import "./login.css"
 
 function LoginPage({ ToHome, ToSignup }) {
 
