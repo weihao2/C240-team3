@@ -1,4 +1,4 @@
-import "./Login.css"
+import "./login.css"
 import validator from "validator"
 
 function SignUpPage({ ToLogin }) {
