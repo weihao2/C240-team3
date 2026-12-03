@@ -1,4 +1,4 @@
-import "./Home.css"
+import "./home.css"
 
 
 import PolyPathLogo from "./assets/PolyPath.png"
