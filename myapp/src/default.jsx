@@ -4,13 +4,15 @@ import PolyPathLogo from "./assets/PolyPath.png"
 
 import "./Default.css"
 
+const API_URL = import.meta.env.VITE_API_URL || ""
+
 function DefaultPage({ToLogin,ToSignup,ToHome}) {
 
     async function VerifyToken() {
         const Token = localStorage.getItem("Token")
         if (!Token) return
 
-        const response = await fetch("/GetToken", {
+        const response = await fetch(`${API_URL}/api/GetToken`, {
             headers: {
                 "authorization": `Bearer ${Token}`,
                 "Content-Type": "application/json"

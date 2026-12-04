@@ -1,13 +1,15 @@
 import { useEffect } from "react"
 import "./login.css"
 
+const API_URL = import.meta.env.VITE_API_URL || ""
+
 function LoginPage({ ToHome, ToSignup }) {
 
     async function VerifyToken() {
         const Token = localStorage.getItem("Token")
         if (!Token) return
 
-        const response = await fetch("/api/GetToken", {
+        const response = await fetch(`${API_URL}/api/GetToken`, {
             headers: {
                 "authorization": `Bearer ${Token}`,
                 "Content-Type": "application/json"
@@ -33,7 +35,7 @@ function LoginPage({ ToHome, ToSignup }) {
             return
         }
 
-        const response = await fetch("/api/Login", {
+        const response = await fetch(`${API_URL}/api/Login`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ username: UsernameText, password: PasswordText })

@@ -1,6 +1,8 @@
 import "./login.css"
 import validator from "validator"
 
+const API_URL = import.meta.env.VITE_API_URL || ""
+
 function SignUpPage({ ToLogin }) {
 
     async function CreateAccount(e) {
@@ -33,7 +35,7 @@ function SignUpPage({ ToLogin }) {
             return
         }
 
-        const response = await fetch("/api/CreateAccount", {
+        const response = await fetch(`${API_URL}/api/CreateAccount`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email: EmailText, username: UsernameText, password: PasswordText })
