@@ -17,12 +17,12 @@ var username = "C240_FA_dotshoutat";
 
 
 
-const database = mysql.createConnection({
-    host: hostname,
-    user: username,
+const database = mysql.createPool({
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
     password: process.env.PASSWORD,
-    database: db,
-    port : port,
+    database: process.env.DB_NAME,
+    port: process.env.DB_PORT || 3307,
     waitForConnections: true,
     connectionLimit: 5,
     connectTimeout: 20000
