@@ -25,7 +25,7 @@ function HomePage({ ToLogin , ToExplore ,ToResource ,ToMindMap}) {
                 <div className="Nav-Links">
                     <a onClick={ToExplore}>Explore</a>
                     <a onClick={ToResource}>Resources</a>
-                    <a href="https://cdn.botpress.cloud/webchat/v3.6/shareable.html?configUrl=https://files.bpcontent.cloud/2026/07/06/06/20260706065408-FTD2ETSQ.json">Poly Path Bot</a>
+                    <a href="https://cdn.botpress.cloud/webchat/v3.7/shareable.html?configUrl=https://files.bpcontent.cloud/2026/07/16/03/20260716033403-TBFTGXYZ.json">Poly Path Bot</a>
                     <a onClick={ToMindMap}>Mind map</a>
                 </div>
                 <button className="Nav-Logout" onClick={Logout}>Log out</button>
