@@ -7,7 +7,7 @@ function LoginPage({ ToHome, ToSignup }) {
         const Token = localStorage.getItem("Token")
         if (!Token) return
 
-        const response = await fetch("/GetToken", {
+        const response = await fetch("/api/GetToken", {
             headers: {
                 "authorization": `Bearer ${Token}`,
                 "Content-Type": "application/json"
@@ -33,7 +33,7 @@ function LoginPage({ ToHome, ToSignup }) {
             return
         }
 
-        const response = await fetch("/Login", {
+        const response = await fetch("/api/Login", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ username: UsernameText, password: PasswordText })
