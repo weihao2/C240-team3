@@ -19,6 +19,7 @@ const PORT = process.env.PORT || 3000
 
 const allowedOrigins = [
     process.env.CLIENT_URL, // Fill this up with your vercel link
+    /\.vercel\.app$/,
     "http://127.0.0.1:3000",
     "http://localhost:5173"
 ].filter(Boolean)
@@ -34,8 +35,8 @@ app.use(express.json())
 
 
 
-app.use(DatabaseRouter)
-app.use(TokenRouter)
+app.use("/api", DatabaseRouter)
+app.use("/api", TokenRouter)
 
 
 

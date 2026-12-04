@@ -22,7 +22,10 @@ const database = mysql.createConnection({
     user: username,
     password: process.env.PASSWORD,
     database: db,
-    port : port
+    port : port,
+    waitForConnections: true,
+    connectionLimit: 5,
+    connectTimeout: 20000
 });
 
 
