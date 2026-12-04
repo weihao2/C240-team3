@@ -382,7 +382,7 @@ const initialCareerData = {
   ]
 };
 
-export default function ComprehensiveThreeTierWorkspace() {
+export default function ComprehensiveThreeTierWorkspace({ onBack }) {
   const svgRef = useRef(null);
   const mainGroupRef = useRef(null);
   
@@ -605,6 +605,26 @@ export default function ComprehensiveThreeTierWorkspace() {
       {/* DIRECTORY SIDEBAR PANELS */}
       <div style={{ width: "360px", height: "100%", borderRight: "1px solid #1e293b", display: "flex", flexDirection: "column", backgroundColor: "#0f172a", zIndex: 10 }}>
         <div style={{ padding: "20px", borderBottom: "1px solid #1e293b" }}>
+          <button
+          onClick={() => (onBack ? onBack() : ToHome ? ToHome() : window.history.back())}
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "6px",
+            marginBottom: "12px",
+            padding: "6px 12px",
+            backgroundColor: "#1e293b",
+            color: "#f8fafc",
+            border: "1px solid #334155",
+            borderRadius: "6px",
+            fontSize: "12px",
+            fontWeight: "600",
+            fontFamily: "sans-serif",
+            cursor: "pointer"
+          }}
+        >
+          ← Back
+        </button>
           <h2 style={{ color: "#10b981", margin: 0, fontSize: "16px", fontWeight: "700", fontFamily: "sans-serif" }}>Mindmap</h2>
           <p style={{ color: "#64748b", margin: "4px 0 0 0", fontSize: "11px", fontFamily: "sans-serif" }}>Full dataset</p>
         </div>

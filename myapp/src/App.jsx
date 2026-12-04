@@ -12,7 +12,13 @@ import './App.css'
 
 function App() {
   const [page,setpage] = useState("default")
+  const [prevPage, setPrevPage] = useState("Home")
 
+  function goToMindMap() {
+    setPrevPage(page)
+    setpage("Mindmap")
+  }
+  
   return (
     <>
     <div>
@@ -22,7 +28,7 @@ function App() {
       {page === "default" && <DefaultPage ToSignup={() => setpage("Sign")} ToLogin={() => setpage("Login")} ToHome={() => setpage("Home")}  />}
       {page === "Explore" && <ExplorePage ToHome={() => setpage("Home")} />}
       {page === "Resources" && <ResourcesPage ToHome={() => setpage("Home")}  />}
-      {page === "Mindmap" && <InteractiveMindMap/>}
+      {page === "Mindmap" && <InteractiveMindMap onBack={() => setpage(prevPage)}/>}
     </div>
     </>
   )
