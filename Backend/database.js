@@ -28,16 +28,6 @@ const database = mysql.createPool({
     connectTimeout: 20000
 });
 
-
-database.connect((err)=> {
-    if (err) {
-        throw err
-    }
-
-    console.log("MYSQL SUCCESSFULLY CONNCTED!")
-})
-
-
 DatabaseRouter.post("/CreateAccount",(req,res)=> {
     const {email , username , password} = req.body
 
